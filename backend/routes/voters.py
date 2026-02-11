@@ -116,6 +116,9 @@ async def update_profile(update: ProfileUpdateWithAuth):
     if not verify_password(update.password, voter["password_hash"]):
         raise HTTPException(status_code=401, detail="Invalid email or password.")
 
+    # Collect fields to update
+    fields: dict = {}
+
     if update.name is not None:
         fields["name"] = update.name
     if update.gender is not None:
